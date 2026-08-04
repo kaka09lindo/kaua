@@ -1,0 +1,110 @@
+/* Configurações Globais */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #0f0f14;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Container que define a perspectiva 3D */
+.card-container {
+  width: 320px;
+  height: 440px;
+  perspective: 1000px;
+}
+
+/* Estrutura do Flashcard */
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+/* Efeito de rotação ao passar o mouse */
+.card-container:hover .card {
+  transform: rotateY(180deg);
+}
+
+/* Regras gerais para as faces do card */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  border: 2px solid #e50914; /* Vermelho clássico de cinema */
+}
+
+/* Estilização da Imagem */
+.card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tags de identificação (Mito / Verdade) */
+.badge {
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+}
+
+.badge-mito {
+  background-color: #ff2a2a;
+  color: #ffffff;
+}
+
+.badge-verdade {
+  background-color: #46d369;
+  color: #000000;
+}
+
+/* Face Frontal (Mito) */
+.card-front {
+  background: linear-gradient(145deg, #1f1f2e, #111119);
+}
+
+.card-front h3 {
+  font-size: 1.1rem;
+  color: #f5c518; /* Amarelo/Dourado estilo IMDb/Hollywood */
+  line-height: 1.4;
+  margin-top: 10px;
+}
+
+/* Face Traseira (Verdade) */
+.card-back {
+  background: linear-gradient(145deg, #141b29, #0a0e17);
+  transform: rotateY(180deg);
+  border-color: #f5c518;
+}
+
+.card-back p {
+  font-size: 0.95rem;
+  color: #e5e5e5;
+  line-height: 1.5;
+  margin-top: 10px;
+}
